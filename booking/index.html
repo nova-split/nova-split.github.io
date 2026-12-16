@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>星河裂變｜預約線上說明會</title>
-<meta name="description" content="留下資料並選擇想參加的線上說明會場次，實際看星河裂變怎麼把品牌資料、內容、排程和交付接起來。">
+<title>星河裂變｜預約一對一示範</title>
+<meta name="description" content="留下資料和方便的時段，我們安排線上一對一示範，用你的品牌實際走過建檔、產文、檢查與結案報告。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.ico">
 <link rel="stylesheet" href="../assets/style.css">
@@ -22,9 +22,9 @@
 <section class="soft booking">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow" data-copy="eyebrow">預約線上說明會</span>
-      <h1 data-copy="title">留下資料，選一個你方便的場次</h1>
-      <p class="lead" data-copy="lead">每場 90 分鐘，實際走過產製、審稿與交付流程，預購優惠也會在說明會一併介紹</p>
+      <span class="eyebrow" data-copy="eyebrow">預約一對一示範</span>
+      <h1 data-copy="title">留下資料，我們安排一對一示範</h1>
+      <p class="lead" data-copy="lead">線上一對一，帶一個你正在服務的品牌，實際走過建檔、產文、法規檢查與結案報告。我們會在 1 個工作天內聯絡你確認時間</p>
     </div>
 
     <form id="booking-form" class="booking-form" novalidate>
@@ -109,10 +109,19 @@
         </div>
       </fieldset>
 
-      <fieldset class="session-group" data-session-group>
-        <legend data-copy="sessionLegend"><span>03</span>想參加的線上說明會場次<i>*</i><em>可複選</em></legend>
-        <div class="sessions" data-sessions><p class="field-note">場次載入中…</p></div>
-        <p class="field-error">請至少勾選一個場次</p>
+      <fieldset class="session-group" data-slot-group>
+        <legend data-copy="slotLegend"><span>03</span>方便示範的時段<i>*</i><em>可複選，我們會再和你確認</em></legend>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="slots" value="平日上午"><span>平日上午</span></label>
+          <label class="option"><input type="checkbox" name="slots" value="平日下午"><span>平日下午</span></label>
+          <label class="option"><input type="checkbox" name="slots" value="平日晚上"><span>平日晚上</span></label>
+          <label class="option"><input type="checkbox" name="slots" value="週末"><span>週末</span></label>
+        </div>
+        <label class="field full" style="margin-top:16px">
+          <span>補充說明<em>選填</em></span>
+          <input type="text" name="時段補充" placeholder="例如：下週三之後、週一不方便">
+        </label>
+        <p class="field-error">請至少勾選一個時段</p>
       </fieldset>
 
       <fieldset>
@@ -123,12 +132,12 @@
         </label>
         <label class="option consent">
           <input type="checkbox" name="個資同意" required>
-          <span data-copy="consent">我同意星河裂變蒐集以上資料，用於說明會通知與後續聯繫<i>*</i></span>
+          <span data-copy="consent">我同意星河裂變依<a href="../privacy/" target="_blank" rel="noopener">隱私權政策</a>蒐集以上資料，用於安排示範、方案說明與後續聯繫<i>*</i></span>
         </label>
       </fieldset>
 
       <div class="form-submit">
-        <button class="btn promo" type="submit" data-copy="submit">送出報名</button>
+        <button class="btn promo" type="submit" data-copy="submit">送出預約</button>
         <p class="form-status" data-status role="alert"></p>
       </div>
     </form>
@@ -137,7 +146,7 @@
 
 <footer>
   <div class="wrap">
-    <p>© 星河裂變</p>
+    <p>© 星河裂變｜聯絡我們：<a href="mailto:novasplitai@gmail.com">novasplitai@gmail.com</a>｜<a href="../privacy/">隱私權政策</a></p>
   </div>
 </footer>
 

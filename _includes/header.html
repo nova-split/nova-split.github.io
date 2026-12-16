@@ -1,14 +1,47 @@
 {%- comment -%}
-全站導覽列：首頁與部落格共用（A/B/C 廣告頁、報名頁刻意維持精簡版，不使用這個檔案）
-用法：include header.html，並傳入 current="home" 或 current="blog"
+全站導覽列：官網頁面與部落格共用（A/B/C 活動頁、報名頁刻意維持精簡版，不使用這個檔案）
+選單內容在 _data/navigation.yml；桌面是下拉面板，手機是同一份連結的直列分組
+用法：include header.html current="blog"（或在頁面 front matter 寫 nav: product／solutions／cases／resources／pricing）
 {%- endcomment -%}
-<header class="nav">
+{%- assign nav = site.data.navigation -%}
+{%- assign current = include.current | default: page.nav -%}
+{%- if current == "blog" -%}{%- assign current = "資源" -%}{%- endif -%}
+<header class="nav site-nav" data-site-nav>
   <div class="wrap">
     <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="36" height="34">星河<span>裂變</span></a>
-    <nav class="nav-links">
-      <a class="hide-sm{% if include.current == 'home' %} on{% endif %}" href="{{ '/' | relative_url }}">產品介紹</a>
-      <a{% if include.current == 'blog' %} class="on"{% endif %} href="{{ '/blog/' | relative_url }}">部落格</a>
-      <a class="btn" data-booking href="{{ '/booking/' | relative_url }}">預約演示</a>
+    <button class="sn-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-sn-toggle>
+      <span class="sn-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="sn-toggle-text">選單</span>
+    </button>
+    <nav class="sn-menu" id="site-menu" aria-label="主選單">
+      <ul class="sn-list">
+        {%- for item in nav.menu %}
+        {%- assign is_current = false -%}
+        {%- if current and current != "" and current == item.id or current and current != "" and current == item.title -%}{%- assign is_current = true -%}{%- endif -%}
+        {%- if item.columns %}
+        <li class="sn-item has-panel{% if is_current %} on{% endif %}" data-sn-item>
+          <button class="sn-trigger" type="button" aria-expanded="false" aria-controls="sn-panel-{{ item.id }}" data-sn-trigger>{{ item.title }}<svg class="sn-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="sn-group-label">{{ item.title }}</span>
+          <div class="sn-panel sn-cols-{{ item.columns.size }}" id="sn-panel-{{ item.id }}">
+            {%- for col in item.columns %}
+            {%- assign col_id = "sn-" | append: item.id | append: "-" | append: forloop.index %}
+            <div class="sn-col">
+              <p class="sn-col-title" id="{{ col_id }}">{{ col.heading }}</p>
+              <ul aria-labelledby="{{ col_id }}">
+                {%- for link in col.links %}
+                {%- assign link_url = link.url | relative_url %}
+                <li><a class="{% if link.overview %}sn-overview{% endif %}" href="{{ link_url }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title }}{% if link.desc %}<small>{{ link.desc }}</small>{% endif %}</a></li>
+                {%- endfor %}
+              </ul>
+            </div>
+            {%- endfor %}
+          </div>
+        </li>
+        {%- else %}
+        <li class="sn-item{% if is_current %} on{% endif %}"><a class="sn-link" href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+        <li class="sn-item sn-cta-item"><a class="btn" data-booking href="{{ nav.cta.url | relative_url }}">{{ nav.cta.title }}</a></li>
+      </ul>
     </nav>
   </div>
 </header>

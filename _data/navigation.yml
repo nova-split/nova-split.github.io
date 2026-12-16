@@ -1,0 +1,89 @@
+# 全站導覽：桌面下拉、手機選單、頁尾都讀這一份。
+# 規則：只放「點進去有實質內容」的目的地；某一欄沒有內容時整欄拿掉，不要留空連結。
+# 第二批新增獨立頁後，把 url 從錨點改成新頁路徑即可。
+
+menu:
+  - title: 產品
+    id: product
+    columns:
+      - heading: 掌握全局
+        links:
+          - { title: 今日, url: /product/#today, desc: 本月應交付、今日待處理一覽 }
+          - { title: 行事曆, url: /product/#calendar, desc: 跨品牌排程，何時交、何時發 }
+      - heading: 備齊背景
+        links:
+          - { title: 建立新客戶, url: /product/#new-client, desc: 建好客戶就開始品牌研究 }
+          - { title: 研究結果, url: /product/#research, desc: 品牌、受眾、競品、法規、關鍵字 }
+          - { title: 內容策略, url: /product/#strategy, desc: TA 輪廓、安全詞與禁用詞 }
+          - { title: 產文模板, url: /product/#templates, desc: 平台、商品、TA、語氣存成選項 }
+      - heading: 產製與交付
+        links:
+          - { title: 產出文章, url: /product/#writing, desc: 選客戶 × 平台 × TA 產生初稿 }
+          - { title: 文章與法規檢查, url: /product/#review, desc: 禁用詞與安全說法並排 }
+          - { title: 結案報告, url: /product/#report, desc: 每月一份，比較上一期 }
+          - { title: 看全部 9 個工作畫面, url: /product/, overview: true }
+
+  - title: 解決方案
+    id: solutions
+    columns:
+      - heading: 依團隊類型
+        links:
+          - { title: 一人代操／接案者, url: /solutions/teams/solo/ }
+          - { title: 小型代操團隊, url: /solutions/teams/small-team/ }
+          - { title: 品牌內部行銷團隊, url: /solutions/#team-in-house }
+          - { title: 所有團隊類型, url: /solutions/#teams, overview: true }
+      - heading: 依工作情境
+        links:
+          - { title: 接手一個新客戶, url: /solutions/#workflow-new-client }
+          - { title: 寫出客戶的語氣, url: /solutions/#workflow-voice }
+          - { title: 把整月選題排進行事曆, url: /solutions/#workflow-quarter }
+          - { title: 換人接手熟客, url: /solutions/teams/small-team/#handover }
+          - { title: 月底交報告、談續約, url: /solutions/#workflow-report }
+          - { title: 所有工作情境, url: /solutions/#workflows, overview: true }
+      - heading: 依客戶產業（精選示意）
+        links:
+          - { title: 餐飲與食品, url: /solutions/#industry-food }
+          - { title: 健康保健, url: /solutions/#industry-health }
+          - { title: 所有產業, url: /solutions/#industries, overview: true }
+
+  - title: 實際案例
+    url: /cases/
+
+  # 目前只有部落格一種資源，所以直接連過去，不做下拉。
+  # 有第二種資源（教學、比較頁、FAQ）時，改成 columns 寫法。
+  - title: 資源
+    url: /blog/
+
+  - title: 收費方案
+    url: /pricing/
+
+cta:
+  title: 試做一個品牌
+  url: /booking/
+
+# 頁尾三欄：產品列出 9 個畫面（Fanny 偏好較豐富的版本），解決方案與資源精簡
+footer:
+  - title: 產品
+    links:
+      - { title: 今日, url: /product/#today }
+      - { title: 行事曆, url: /product/#calendar }
+      - { title: 建立新客戶, url: /product/#new-client }
+      - { title: 研究結果, url: /product/#research }
+      - { title: 內容策略, url: /product/#strategy }
+      - { title: 產文模板, url: /product/#templates }
+      - { title: 產出文章, url: /product/#writing }
+      - { title: 文章與法規檢查, url: /product/#review }
+      - { title: 結案報告, url: /product/#report }
+  - title: 解決方案
+    links:
+      - { title: 一人代操／接案者, url: /solutions/teams/solo/ }
+      - { title: 小型代操團隊, url: /solutions/teams/small-team/ }
+      - { title: 所有解決方案, url: /solutions/ }
+  - title: 資源
+    links:
+      - { title: 實際案例, url: /cases/ }
+      - { title: 部落格, url: /blog/ }
+      - { title: 收費方案, url: /pricing/ }
+
+# 頁尾聯絡 Email（2026-12-14 Fanny 提供）
+contact_email: novasplitai@gmail.com

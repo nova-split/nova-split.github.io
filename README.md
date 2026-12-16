@@ -7,33 +7,38 @@ directions adapted to a platform and business goal.
 ## Local development
 
 ```bash
-docker compose up site
-```
-
-Site runs at http://localhost:14001 with livereload.
-
-Without Docker, if you have Ruby + Bundler installed:
-
-```bash
 bundle install
 bundle exec jekyll serve
 ```
 
-## Language routes
+GitHub Pages builds with `actions/jekyll-build-pages` (Jekyll 3.x, github-pages
+gem), not with the Gemfile, so stick to features that work on Jekyll 3.
+
+## Site structure
 
 ```
-index.html              # Language preference redirect; defaults to /zh/
-en/index.html           # English landing page
-zh/index.html           # Traditional Chinese landing page
-_layouts/base.html      # Shared navigation and language preference handling
-assets/css/main.css     # Shared visual system and landing-page UI
+index.html                     # 官網首頁（data-variant="home"）
+product/ solutions/ cases/ pricing/   # 官網內頁（data-variant="site"）
+_layouts/site.html             # 官網頁面版型
+_layouts/blog.html, post.html  # 部落格
+_includes/header.html          # 導覽列：官網與部落格共用
+_includes/footer.html          # 頁尾：官網與部落格共用
+_data/navigation.yml           # 選單、下拉面板、頁尾連結的唯一來源
+assets/site.css, site-nav.js   # 導覽列、頁尾與官網頁面元件
+stop-waiting-on-you/ your-workday-back/ flow-without-you/   # A/B/C 廣告活動頁（獨立精簡版，不用共用導覽）
+booking/                       # 報名頁與感謝頁（assets/booking.js）
 ```
+
+Booking attribution: `assets/main.js` adds `from / intent / pos / page / utm_* / ref`
+to every `[data-booking]` link. `from` is `a|b|c` (campaign pages), `home`, `site`
+or `blog`. A visitor who saw a campaign page earlier in the same tab keeps the
+campaign's `from` and UTM values. `booking.js` writes them to the sheet and uses
+`page` for the "回到介紹" link.
 
 ## Deployment
 
 Auto-deploys to GitHub Pages on push to `main` via
-`.github/workflows/jekyll.yml`, which builds this repo with the `Dockerfile`
-above and publishes `_site/`. Custom domain is set via `CNAME`.
+`.github/workflows/jekyll.yml` (`actions/jekyll-build-pages`), which publishes `_site/`.
 
 ## Blog
 

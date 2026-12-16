@@ -1,0 +1,26 @@
+{%- comment -%}
+全站頁尾：官網頁面與部落格共用。連結在 _data/navigation.yml 的 footer（精簡三欄），不放 Logo。
+聯絡 Email 寫在 _data/navigation.yml 的 contact_email。
+{%- endcomment -%}
+{%- assign nav = site.data.navigation -%}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="sf-cols">
+      {%- for col in nav.footer %}
+      <div class="sf-col">
+        <p class="sf-title">{{ col.title }}</p>
+        <ul>
+          {%- for link in col.links %}
+          <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="sf-bottom">
+      <p class="sf-contact">聯絡我們：<a href="mailto:{{ nav.contact_email }}">{{ nav.contact_email }}</a>｜<a href="{{ '/privacy/' | relative_url }}">隱私權政策</a></p>
+      <p>© 星河裂變｜給社群代操與小型行銷團隊的內容產製流程</p>
+      <p>網站上的工時、產能與成效為案例分析與估算，非行業統計，亦不代表保證收益；實際效益以試做驗證為準。標示「編輯示範」的內容為說明流程而製作，不是客戶成果。</p>
+    </div>
+  </div>
+</footer>
